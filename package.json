@@ -4,10 +4,8 @@
   "description": "",
   "main": ".eleventy.js",
   "scripts": {
-    "fetch-notion": "node scripts/fetch-notion.js",
-    "start": "npm run fetch-notion && npx eleventy --serve",
-    "build-ghpages": "npm run fetch-notion && npx @11ty/eleventy --pathprefix=/finch-nest/",
-    "build": "npm run fetch-notion && npx @11ty/eleventy"
+    "start": "npx @11ty/eleventy --serve",
+    "build": "npx @11ty/eleventy"
   },
   "keywords": [],
   "author": "",
