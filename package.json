@@ -5,7 +5,8 @@
   "main": ".eleventy.js",
   "scripts": {
     "start": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy"
+    "build": "npx @11ty/eleventy",
+    "build:prod": "cross-env ELEVENTY_ENV=production eleventy"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +16,8 @@
     "@11ty/eleventy": "^3.1.8",
     "@notionhq/client": "^5.22.0",
     "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }

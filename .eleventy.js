@@ -1,60 +1,43 @@
 const fs = require("fs");
 const path = require("path");
 
-module.exports = config => {
-  config.addPassthroughCopy({
-    "./src/css": "css"
-    });
+module.exports = function(eleventyConfig) {
 
-  config.addPassthroughCopy({
-    './src/images': 'images'
+  eleventyConfig.addPassthroughCopy({
+    "./src/css": "css"
   });
 
-  module.exports = function(eleventyConfig) {
-  return {
-    pathPrefix: process.env.ELEVENTY_ENV === "production"
-      ? "/aven-portfolio/"
-      : "/"
-  };
-};
+  eleventyConfig.addPassthroughCopy({
+    "./src/images": "images"
+  });
 
-config.addFilter("breadcrumbs", function(url) {
-
-    const parts = url
-      .split("/")
-      .filter(Boolean);
-
+  // Breadcrumb filter
+  eleventyConfig.addFilter("breadcrumbs", function(url) {
+    const parts = url.split("/").filter(Boolean);
     let current = "";
 
     return parts.map(part => {
-
       current += `/${part}`;
 
       return {
         name: decodeURIComponent(part)
-                .replace(/-/g, " ")
-                .trim(),
-
-            url: current + "/"
+          .replace(/-/g, " ")
+          .trim(),
+        url: current + "/"
       };
-
     });
-
   });
 
-config.addFilter("folderImages", function(folder) {
-
-  if (typeof folder !== "string" || !folder.trim()) {
-        return [];
+  // Folder images filter
+  eleventyConfig.addFilter("folderImages", function(folder) {
+    if (typeof folder !== "string" || !folder.trim()) {
+      return [];
     }
-    const imageFolder = path.join(
-      "src",
-      folder
-    );
 
-    // Folder does not exist
+    const imageFolder = path.join("src", folder);
+
     if (!fs.existsSync(imageFolder)) {
-        return [];
+      return [];
     }
 
     return fs.readdirSync(imageFolder)
@@ -64,22 +47,25 @@ config.addFilter("folderImages", function(folder) {
       .map(file =>
         `/${folder}/${file}`
       );
-
   });
 
-config.addCollection("portfolio", function(collectionApi) {
-return collectionApi.getFilteredByTag("portfolio")
-  .sort((a, b) => b.data.year - a.data.year);
-});
+  // Portfolio collection
+  eleventyConfig.addCollection("portfolio", function(collectionApi) {
+    return collectionApi.getFilteredByTag("portfolio")
+      .sort((a, b) => b.data.year - a.data.year);
+  });
 
   return {
+    pathPrefix: process.env.ELEVENTY_ENV === "production"
+      ? "/aven-portfolio/"
+      : "/",
+
     dir: {
-      input: 'src/content',
-      output: 'dist',
-      layout: '../_includes/layouts',
-      includes:'../_includes',
-      data: '../_data',
+      input: "src/content",
+      output: "dist",
+      layout: "../_includes/layouts",
+      includes: "../_includes",
+      data: "../_data",
     }
   };
 };
-
