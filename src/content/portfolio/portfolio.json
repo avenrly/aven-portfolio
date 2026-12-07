@@ -1,0 +1,4 @@
+{
+    "layout": "layouts/portfolio-pages.njk",
+    "tags": "portfolio"
+}

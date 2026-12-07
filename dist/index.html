@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title> Avenrly </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body class="portfolio" >
+    
+    
+         
+            <div class="full-container">
+        
+
+        <main>
+        
+            
+                <header class="portfolio-header">
+    <nav>
+        <a href="/" class=" active-page" >Home</a>
+        <a href="/about/"  >About</a>
+        
+        <a href="/portfolio/" >Works</a>
+    </nav>
+</header>
+            
+            
+            
+            
+                
+            
+        
+
+                <a href="/portfolio/">
+<div class="home-background">
+  <div class="bg-image"></div>
+  <div class="bg-image"></div>
+</div>
+<p>
+  </a>
+CONNECT: <a href="mailto:rubyli208@gmail.com">rubyli208@gmail.com</a></p>
+<br>
+<p style="width: 300px; margin: 0;"> I'm still developing this website, 
+it's in early stages so please bear 
+with the mess :)
+<br><br> I run this website in Chrome, so if it looks weird please change browsers.
+<script>
+  const images = [
+    "/images/portfolio/tieatie/mockup.png",
+    "/images/portfolio/mosa/1Tickets.png",
+    "/images/portfolio/wenbox/7.png",
+    "/images/portfolio/stewartsmith/13.png",
+    "/images/portfolio/kaka/01.png",
+    "/images/portfolio/convergence/Posters.png",
+    "/images/portfolio/fishingbrochure/fishingBrochure5.png",
+  ];
+
+  const backgrounds = document.querySelectorAll(".bg-image");
+
+  // Preload images
+  images.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+
+  let currentImage = 0;
+  let activeBackground = 0;
+
+  // Set the first image
+  backgrounds[0].style.backgroundImage = `url(${images[0]})`;
+
+  setInterval(() => {
+    // Move to next image
+    currentImage = (currentImage + 1) % images.length;
+
+    // Choose the background layer that's currently hidden
+    const nextBackground = backgrounds[1 - activeBackground];
+
+    // Set its image
+    nextBackground.style.backgroundImage = `url(${images[currentImage]})`;
+
+    // Fade it in
+    nextBackground.style.opacity = "1";
+
+    // Fade the old one out
+    backgrounds[activeBackground].style.opacity = "0";
+
+    // Swap active layer
+    activeBackground = 1 - activeBackground;
+
+  }, 5000);
+</script>
+            
+        </main>
+
+    </div>
+
+    </body>
+</html>
