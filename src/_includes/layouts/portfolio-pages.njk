@@ -11,7 +11,7 @@ empty: empty
                                 {% for portfolio in collections.portfolio %}
                                     {% if portfolio.url != "/portfolio/" %}
                                         <li>
-                                            <a href="{{ portfolio.url }}"  {% if page.url == portfolio.url %} class="active" {%endif%}> 
+                                            <a href="{{ portfolio.url | url }}"  {% if page.url == portfolio.url %} class="active" {%endif%}> 
                                             {{ portfolio.data.header }}
                                             </a>
                                         </li>
@@ -55,7 +55,7 @@ empty: empty
                         {% if video %}
 
                             <video class="project-video" controls>
-                                <source src="{{ video }}" type="video/mp4">
+                                <source src="{{ video | url}}" type="video/mp4">
                             </video>
 
                         {% endif %}

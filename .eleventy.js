@@ -10,6 +10,14 @@ module.exports = config => {
     './src/images': 'images'
   });
 
+  module.exports = function(eleventyConfig) {
+  return {
+    pathPrefix: process.env.ELEVENTY_ENV === "production"
+      ? "/aven-portfolio/"
+      : "/"
+  };
+};
+
 config.addFilter("breadcrumbs", function(url) {
 
     const parts = url

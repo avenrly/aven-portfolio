@@ -4,9 +4,9 @@
     <head>
         <meta charset="utf-8" />
         <title> {{ header }} </title>
-        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
     </head>
-    <body {% if "garden" in page.url %} class="garden"{%else%}class="portfolio" {%endif%}>
+    <body class="portfolio">
     
     
         {% if empty %} {# if the page wants a widscreen layout#}
@@ -16,20 +16,13 @@
         {%endif%}
 
         <main>
-        {% if page.url == "/garden/" %} {# for the banner title on garden#}
-        <div class="banner">
-             <h1>{{ header }}</h1>
-        </div>
-        {% else %}
-            {% if "garden" in page.url %}
-                {% include "partials/header.njk" ignore missing %}
-            {%else%}
+        
+
                 {% include "partials/portfolio-header.njk" ignore missing %}
-            {%endif%}
             
             {% if imgHero %}
                 <figure>
-                    <img class="img" src="/images/{{ imgHero }}" alt tooltip="{{ imgCaption }}">
+                    <img class="img" src="{{ ('/images/' + imgHero) | url }}" alt="{{ imgCaption }}">
                     <figcaption> {{ imgCaption }} </figcaption>
                 </figure>
             {% endif%}
@@ -38,7 +31,6 @@
                     <h1 class="head">{{ header }}</h1>
                 {% endif%}
             {%endif%}
-        {% endif %}
 
                 {{ content | safe }}
             

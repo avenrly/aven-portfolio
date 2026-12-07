@@ -9,7 +9,7 @@
     {% for image in images %}
         <div class="project-img-item">
             <a href="{{ image }}" target="_blank">
-            <img class="project-img-img" src="{{ image }}">
+            <img class="project-img-img" src="{{ image | url }}">
             </a>
         </div>
     {% endfor %}
